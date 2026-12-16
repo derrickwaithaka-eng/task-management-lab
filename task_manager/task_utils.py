@@ -10,12 +10,9 @@ tasks = []
 
 
 def add_task(title, description, due_date):
-    if not validate_task_title(title):
-        raise ValueError("Invalid task title.")
-    if not validate_task_description(description):
-        raise ValueError("Invalid task description.")
-    if not validate_due_date(due_date):
-        raise ValueError("Invalid due date.")
+    validate_task_title(title)
+    validate_task_description(description)
+    validate_due_date(due_date)
 
     task = {
         "title": title.strip(),
@@ -30,7 +27,7 @@ def add_task(title, description, due_date):
 
 
 def mark_task_as_complete(index, tasks=tasks):
-    if not isinstance(tasks, list) or len(tasks) == 0:
+    if len(tasks) == 0:
         print("No working currently")
         return False
     if isinstance(index, bool) or not isinstance(index, int):
@@ -44,7 +41,7 @@ def mark_task_as_complete(index, tasks=tasks):
 
 
 def view_pending_tasks(tasks=tasks):
-    if not isinstance(tasks, list) or len(tasks) == 0:
+    if len(tasks) == 0:
         print("No working currently")
         return []
 
@@ -59,7 +56,7 @@ def view_pending_tasks(tasks=tasks):
 
 
 def calculate_progress(tasks=tasks):
-    if not isinstance(tasks, list) or len(tasks) == 0:
+    if len(tasks) == 0:
         return 0.0
 
     completed_count = sum(1 for task in tasks if task.get("completed"))

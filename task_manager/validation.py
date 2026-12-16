@@ -3,34 +3,31 @@ from datetime import datetime
 
 def validate_task_title(title):
     if not isinstance(title, str):
-        return False
-    cleaned = title.strip()
-    if len(cleaned) == 0:
-        return False
-    if len(cleaned) > 100:
-        return False
+        raise ValueError("Task title must be a string.")
+    if len(title.strip()) == 0:
+        raise ValueError("Task title cannot be empty.")
+    if len(title.strip()) > 100:
+        raise ValueError("Task title is too long.")
     return True
 
 
 def validate_task_description(description):
     if not isinstance(description, str):
-        return False
-    cleaned = description.strip()
-    if len(cleaned) == 0:
-        return False
-    if len(cleaned) > 300:
-        return False
+        raise ValueError("Task description must be a string.")
+    if len(description.strip()) == 0:
+        raise ValueError("Task description cannot be empty.")
+    if len(description.strip()) > 300:
+        raise ValueError("Task description is too long.")
     return True
 
 
 def validate_due_date(due_date):
     if not isinstance(due_date, str):
-        return False
-    cleaned = due_date.strip()
-    if len(cleaned) == 0:
-        return False
+        raise ValueError("Due date must be a string.")
+    if len(due_date.strip()) == 0:
+        raise ValueError("Due date cannot be empty.")
     try:
-        datetime.strptime(cleaned, "%Y-%m-%d")
+        datetime.strptime(due_date.strip(), "%Y-%m-%d")
         return True
-    except ValueError:
-        return False
+    except ValueError as exc:
+        raise ValueError("Due date must be in YYYY-MM-DD format.") from exc
