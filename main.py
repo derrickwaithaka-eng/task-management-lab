@@ -7,16 +7,6 @@ from task_manager.task_utils import (
 )
 
 
-def _prompt_index(prompt_text):
-    raw = input(prompt_text).strip()
-    if len(raw) == 0:
-        return -1
-    try:
-        return int(raw) - 1
-    except ValueError:
-        return -1
-
-
 def main():
     while True:
         print("Task Management System")
@@ -31,7 +21,10 @@ def main():
             title = input("Enter task title: ")
             description = input("Enter task description: ")
             due_date = input("Enter due date (YYYY-MM-DD): ")
-            add_task(title, description, due_date)
+            try:
+                add_task(title, description, due_date)
+            except ValueError as err:
+                print(err)
         elif choice == "2":
             if len(tasks) == 0:
                 print("No working currently")
@@ -39,12 +32,19 @@ def main():
                 for i, task in enumerate(tasks, start=1):
                     status = "Done" if task.get("completed") else "Pending"
                     print(f"{i}. {task['title']} [{status}]")
-                idx = _prompt_index("Enter task number to mark complete: ")
-                mark_task_as_complete(idx, tasks)
+                raw_index = input("Enter task number to mark complete: ").strip()
+                if len(raw_index) > 0 and raw_index.isdigit():
+                    try:
+                        mark_task_as_complete(int(raw_index) - 1, tasks)
+                    except ValueError as err:
+                        print(err)
+                else:
+                    print("Invalid task index.")
         elif choice == "3":
             view_pending_tasks(tasks)
         elif choice == "4":
-            calculate_progress(tasks)
+            progress = calculate_progress(tasks)
+            print(f"Progress: {progress:.1f}%")
         elif choice == "5":
             print("Exiting the program...")
             break

@@ -1,19 +1,32 @@
 from datetime import datetime
 
 
-def is_valid_text(value, min_length=1, max_length=200):
-    if not isinstance(value, str):
+def validate_task_title(title):
+    if not isinstance(title, str):
         return False
-    cleaned = value.strip()
-    if len(cleaned) < min_length or len(cleaned) > max_length:
+    cleaned = title.strip()
+    if len(cleaned) == 0:
+        return False
+    if len(cleaned) > 100:
         return False
     return True
 
 
-def is_valid_date(date_str):
-    if not isinstance(date_str, str):
+def validate_task_description(description):
+    if not isinstance(description, str):
         return False
-    cleaned = date_str.strip()
+    cleaned = description.strip()
+    if len(cleaned) == 0:
+        return False
+    if len(cleaned) > 300:
+        return False
+    return True
+
+
+def validate_due_date(due_date):
+    if not isinstance(due_date, str):
+        return False
+    cleaned = due_date.strip()
     if len(cleaned) == 0:
         return False
     try:
@@ -21,11 +34,3 @@ def is_valid_date(date_str):
         return True
     except ValueError:
         return False
-
-
-def is_valid_index(index, items):
-    if not isinstance(items, list) or len(items) == 0:
-        return False
-    if isinstance(index, bool) or not isinstance(index, int):
-        return False
-    return 0 <= index < len(items)
